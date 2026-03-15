@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../auth/ui/login_page.dart';
+import '../../../core/constants/app_colors.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -18,6 +20,7 @@ class ProfilePage extends StatelessWidget {
         children: [
           // Profil kartı
           Card(
+            color: AppColors.card,
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
@@ -38,6 +41,7 @@ class ProfilePage extends StatelessWidget {
 
           // Cihaz kilidi kartı
           Card(
+            color: AppColors.card,
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
@@ -52,7 +56,7 @@ class ProfilePage extends StatelessWidget {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      const Icon(Icons.phonelink_lock),
+                      const Icon(Icons.phonelink_lock, color: AppColors.primary),
                       const SizedBox(width: 10),
                       Expanded(child: Text(registeredDevice)),
                     ],
@@ -80,6 +84,7 @@ class ProfilePage extends StatelessWidget {
 
           // Hesap işlemleri
           Card(
+            color: AppColors.card,
             child: Column(
               children: [
                 ListTile(
@@ -97,9 +102,41 @@ class ProfilePage extends StatelessWidget {
                   leading: const Icon(Icons.logout),
                   title: const Text('Çıkış Yap'),
                   onTap: () {
-                    // Şimdilik mock
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Çıkış yapıldı (mock).')),
+                    showDialog(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Çıkış Yap'),
+                        content: const Text(
+                          'Çıkış yapmak istediğinize emin misiniz?',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context); // dialog kapanır
+                            },
+                            child: const Text('İptal'),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+
+                              // mock logout
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Çıkış yapıldı (mock).'),
+                                  behavior: SnackBarBehavior.floating,
+                                  margin: EdgeInsets.only(
+                                    left: 16,
+                                    right: 16,
+                                    bottom: 60, // FAB ile çakışmaması için
+                                  ),
+                                ),
+                              );
+                            },
+                            child: const Text('Çıkış Yap'),
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),

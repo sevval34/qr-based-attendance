@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import '../../../core/constants/app_colors.dart';
 
 enum AttendanceResultType { success, deviceMismatch, invalidQr, expired, unknown }
 
@@ -276,7 +277,11 @@ class _ResultSheet extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(_icon, size: 28),
+              Icon(
+                _icon,
+                size: 28,
+                color: result.ok ? AppColors.success : AppColors.error,
+              ),
               const SizedBox(width: 10),
               Text(
                 _title,
